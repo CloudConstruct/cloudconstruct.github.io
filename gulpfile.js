@@ -58,6 +58,13 @@ gulp.task('Assets', function () {
     .pipe(gulp.dest('./dist/Assets/'));
 });
 
+// Apple Pay domain verification
+gulp.task('apple-pay', function () {
+  return gulp
+    .src('./apple-developer-merchantid-domain-association')
+    .pipe(gulp.dest('./dist/.well-known/'));
+});
+
 // local server for dev
 gulp.task('serve', function () {
   gulp.src('./dist').pipe(
@@ -81,7 +88,7 @@ gulp.task(
 
 gulp.task(
   'build',
-  gulp.parallel(['js', 'Assets', gulp.series(['sass', 'minify-css'])])
+  gulp.parallel(['js', 'Assets', 'apple-pay', gulp.series(['sass', 'minify-css'])])
 );
 
 gulp.task('default', gulp.series('build', gulp.parallel(['serve', 'watch'])));
